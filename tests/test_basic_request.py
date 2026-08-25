@@ -1,6 +1,7 @@
 """Tests covering Flask Request context, parameters, headers, and form parsing."""
 
 import pytest
+
 from flask import Flask, request
 
 
@@ -55,6 +56,5 @@ def test_request_json() -> None:
 
 
 def test_request_context_outside_view() -> None:
-    app = Flask(__name__)
     with pytest.raises(RuntimeError):
         _ = request.args

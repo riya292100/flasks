@@ -1,4 +1,4 @@
-"""Tests covering Flask routing, URL converters, blueprint registration, and error handlers."""
+"""Tests covering Flask routing, URL converters, blueprints, and error handlers."""
 
 from flask import Blueprint, Flask, abort
 

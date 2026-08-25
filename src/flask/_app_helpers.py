@@ -1,4 +1,4 @@
-"""Internal helper functions for Flask application setup, CLI wiring, and config loading."""
+"""Internal helpers for Flask app setup, CLI wiring, and config loading."""
 
 from __future__ import annotations
 
@@ -9,7 +9,6 @@ from datetime import timedelta
 
 if t.TYPE_CHECKING:
     from .app import Flask
-    from .sansio.scaffold import Scaffold
 
 
 def setup_cli_group(app: Flask) -> None:
@@ -29,7 +28,11 @@ def parse_session_lifetime(value: int | float | timedelta) -> timedelta:
 def resolve_root_path(import_name: str) -> str:
     """Infer the root path for a given import name."""
     module = sys.modules.get(import_name)
-    if module is not None and hasattr(module, "__file__") and module.__file__ is not None:
+    if (
+        module is not None
+        and hasattr(module, "__file__")
+        and module.__file__ is not None
+    ):
         return os.path.dirname(os.path.abspath(module.__file__))
 
     # Fallback to current working directory if import name cannot be resolved

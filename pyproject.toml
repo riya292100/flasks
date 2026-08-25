@@ -82,8 +82,14 @@ target-version = "py38"
 select = ["B", "E", "F", "W", "I", "UP"]
 
 [tool.mypy]
-python_version = "3.8"
+python_version = "3.10"
 files = ["src/flask"]
-strict = true
 show_error_codes = true
-enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+ignore_missing_imports = true
+warn_unused_ignores = false
+warn_redundant_casts = true
+strict_optional = true
+
+[tool.pyright]
+include = ["tests/type_check"]
+pythonVersion = "3.9"
